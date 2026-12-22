@@ -93,7 +93,7 @@ export default function ContactPage() {
       title: t("contactInfo.email.title"),
       value: t("contactInfo.email.value"),
       description: t("contactInfo.email.description"),
-      link: "mailto:hello@devlizer.com",
+      link: "mailto:hi@devlizer.com",
       color: "from-blue-500 to-cyan-500",
     },
     // {
@@ -407,7 +407,7 @@ export default function ContactPage() {
                       <h3 className="text-lg font-semibold">{info.title}</h3>
                       <p className="text-primary font-medium mt-1">
                         {info.link !== "#" ? (
-                          <a href={info.link} onClick={() => analytics.emailClick("hello@devlizer.com")} className="hover:underline">
+                          <a href={info.link} onClick={() => analytics.emailClick("hi@devlizer.com")} className="hover:underline">
                             {info.value}
                           </a>
                         ) : (

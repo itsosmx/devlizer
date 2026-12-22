@@ -4,7 +4,7 @@ import React from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { useTranslations } from "next-intl";
-import { Github, Linkedin, Twitter, Mail } from "lucide-react";
+import { Github, Linkedin, Twitter, Mail, MapPin } from "lucide-react";
 import { analytics } from "@/lib/analytics";
 
 export default function Footer() {
@@ -93,6 +93,10 @@ export default function Footer() {
                   <Mail className="size-4" />
                   hi@devlizer.com
                 </a>
+              </li>
+              <li className="flex items-center gap-2 text-sm text-muted-foreground">
+                <MapPin className="size-4 shrink-0" />
+                {t("address")}
               </li>
             </ul>
           </div>

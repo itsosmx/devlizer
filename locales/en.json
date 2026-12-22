@@ -317,7 +317,7 @@
       },
       "location": {
         "title": "Location",
-        "value": "Remote Worldwide",
+        "value": "Egypt, Beni Suef",
         "description": "Available for global projects"
       },
       "responseTime": {
@@ -569,6 +569,7 @@
     "cta": "Let's talk"
   },
   "Footer": {
+    "address": "Egypt, Beni Suef",
     "brand": "Devlizer",
     "tagline": "Building Tomorrow's Digital Experiences",
     "quickLinks": "Quick Links",

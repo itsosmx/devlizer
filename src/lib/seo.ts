@@ -217,6 +217,7 @@ export function generateStructuredData(config: SEOConfig = {}) {
     },
     address: {
       '@type': 'PostalAddress',
+      addressLocality: 'Beni Suef',
       addressCountry: 'EG',
     },
   };

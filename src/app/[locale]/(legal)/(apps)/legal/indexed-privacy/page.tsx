@@ -1,122 +1,128 @@
 import React from "react";
 
+const styles: Record<string, React.CSSProperties> = {
+  page: {
+    boxSizing: "border-box",
+    maxWidth: 720,
+    margin: "0 auto",
+    padding: "48px 20px 64px",
+    backgroundColor: "#ffffff",
+    color: "#26332f",
+    fontFamily: "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
+    fontSize: 17,
+    lineHeight: 1.65,
+    overflowWrap: "break-word",
+  },
+  h1: { margin: "0 0 8px", color: "#10201b", fontSize: 34, fontWeight: 700, lineHeight: 1.2 },
+  date: { margin: "0 0 28px", color: "#5a6964", fontSize: 15 },
+  h2: { margin: "40px 0 10px", color: "#10201b", fontSize: 22, fontWeight: 650, lineHeight: 1.3 },
+  p: { margin: "0 0 16px" },
+  ul: { margin: "0 0 16px", paddingLeft: 24, listStyleType: "disc" },
+  li: { margin: "0 0 8px" },
+  a: { color: "#08705b", textDecoration: "underline", textUnderlineOffset: 3 },
+};
+
 export default function Privacy() {
   return (
-    <div className="container">
-      <h1>Privacy Policy</h1>
-      <p>
-        OSMX built the <span> Indexed.</span> app as a Free app. This SERVICE is provided by OSMX at no cost and is intended for use as is.
+    <div className="container" style={styles.page}>
+      <h1 style={styles.h1}>Privacy Policy</h1>
+      <p style={styles.date}>Effective date: December 22, 2026</p>
+      <p style={styles.p}>
+        Indexed is a free to-do list and planner app made by Devlizer. This policy explains what information the app uses, where it is kept, and what
+        Google receives when the app shows ads. In this policy, "I" and "me" mean Devlizer.
       </p>
-      <p>
-        This page is used to inform visitors regarding my policies with the collection, use, and disclosure of Personal Information if anyone decided
-        to use my Service.
+
+      <h2 style={styles.h2}>Your tasks and settings</h2>
+      <p style={styles.p}>
+        The app has no accounts, and I do not run a server that receives your data. Your tasks, notes, dates, lists and settings are saved in a
+        database on your device. I cannot see them, and the app does not send them to me or to advertisers.
       </p>
-      <p>
-        If you choose to use my Service, then you agree to the collection and use of information in relation to this policy. The Personal Information
-        that I collect is used for providing and improving the Service. I will not use or share your information with anyone except as described in
-        this Privacy Policy.
+      <p style={styles.p}>
+        If backup is turned on in your Android settings, Android may include the app's data in your device backup or copy it when you move to a new
+        phone. Google handles those backups under your Google account settings.
       </p>
-      <p>
-        The terms used in this Privacy Policy have the same meanings as in our Terms and Conditions, which are accessible at Indexed. unless otherwise
-        defined in this Privacy Policy.
+
+      <h2 style={styles.h2}>Ads</h2>
+      <p style={styles.p}>
+        Indexed shows ads from Google AdMob, which needs an internet connection. The app asks Google for non-personalized ads only. To deliver ads,
+        measure them and prevent fraud, Google may still collect and share:
       </p>
-      <p>
-        <strong>Information Collection and Use</strong>
-      </p>
-      <p>
-        For a better experience, while using our Service, I may require you to provide us with certain personally identifiable information. The
-        information that I request will be retained on your device and is not collected by me in any way.
-      </p>
-      <div>
-        <p>The app does use third-party services that may collect information used to identify you.</p>
-        <p>Link to the privacy policy of third-party service providers used by the app</p>
-        <ul>
-          <li>
-            <a href="https://www.google.com/policies/privacy/" target="_blank" rel="noopener noreferrer">
-              Google Play Services
-            </a>
-          </li>
-          <li>
-            <a href="https://expo.io/privacy" target="_blank" rel="noopener noreferrer">
-              Expo
-            </a>
-          </li>
-        </ul>
-      </div>
-      <p>
-        <strong>Log Data</strong>
-      </p>
-      <p>
-        I want to inform you that whenever you use my Service, in a case of an error in the app I collect data and information (through third-party
-        products) on your phone called Log Data. This Log Data may include information such as your device Internet Protocol (“IP”) address, device
-        name, operating system version, the configuration of the app when utilizing my Service, the time and date of your use of the Service, and
-        other statistics.
-      </p>
-      <p>
-        <strong>Cookies</strong>
-      </p>
-      <p>
-        Cookies are files with a small amount of data that are commonly used as anonymous unique identifiers. These are sent to your browser from the
-        websites that you visit and are stored on your device's internal memory.
-      </p>
-      <p>
-        This Service does not use these “cookies” explicitly. However, the app may use third-party code and libraries that use “cookies” to collect
-        information and improve their services. You have the option to either accept or refuse these cookies and know when a cookie is being sent to
-        your device. If you choose to refuse our cookies, you may not be able to use some portions of this Service.
-      </p>
-      <p>
-        <strong>Service Providers</strong>
-      </p>
-      <p>I may employ third-party companies and individuals due to the following reasons:</p>
-      <ul>
-        <li>To facilitate our Service;</li> <li>To provide the Service on our behalf;</li>
-        <li>To perform Service-related services; or</li> <li>To assist us in analyzing how our Service is used.</li>
+      <ul style={styles.ul}>
+        <li style={styles.li}>your IP address, which can be used to estimate your general location</li>
+        <li style={styles.li}>device identifiers, such as the Android advertising ID</li>
+        <li style={styles.li}>how you interact with the app and its ads, such as app launches, taps and ad views</li>
+        <li style={styles.li}>diagnostic information, such as app launch time and performance</li>
       </ul>
-      <p>
-        I want to inform users of this Service that these third parties have access to their Personal Information. The reason is to perform the tasks
-        assigned to them on our behalf. However, they are obligated not to disclose or use the information for any other purpose.
+      <p style={styles.p}>
+        You can reset or delete your advertising ID in your Android settings. Read more in{" "}
+        <a style={styles.a} href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">
+          Google's Privacy Policy
+        </a>{" "}
+        and{" "}
+        <a style={styles.a} href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">
+          how Google uses information from apps that use its services
+        </a>
+        .
       </p>
-      <p>
-        <strong>Security</strong>
+
+      <h2 style={styles.h2}>Voice, clipboard and spoken reminders</h2>
+      <p style={styles.p}>
+        When you tap the microphone, your phone's speech recognition service listens and gives the app the text. The app does not receive or save the
+        audio. Depending on your phone, that service may process your speech online under its own privacy policy.
       </p>
-      <p>
-        I value your trust in providing us your Personal Information, thus we are striving to use commercially acceptable means of protecting it. But
-        remember that no method of transmission over the internet, or method of electronic storage is 100% secure and reliable, and I cannot guarantee
-        its absolute security.
+      <p style={styles.p}>The app reads your clipboard only when you tap the clipboard button, and uses the text to create tasks.</p>
+      <p style={styles.p}>
+        If you choose voice reminders, the app passes the task's text to your phone's text-to-speech service so it can be read aloud. That service has
+        its own privacy policy too.
       </p>
-      <p>
-        <strong>Links to Other Sites</strong>
+
+      <h2 style={styles.h2}>Google Play</h2>
+      <p style={styles.p}>
+        The app uses Google Play to check for updates and may use it to ask for a rating. Google handles this under its own Privacy Policy. Reviews
+        you post on Google Play are public.
       </p>
-      <p>
-        This Service may contain links to other sites. If you click on a third-party link, you will be directed to that site. Note that these external
-        sites are not operated by me. Therefore, I strongly advise you to review the Privacy Policy of these websites. I have no control over and
-        assume no responsibility for the content, privacy policies, or practices of any third-party sites or services.
+
+      <h2 style={styles.h2}>Permissions</h2>
+      <ul style={styles.ul}>
+        <li style={styles.li}>Notifications: to show reminders, the daily summary and the task count</li>
+        <li style={styles.li}>Alarms and running at startup: to deliver reminders on time, including after your phone restarts</li>
+        <li style={styles.li}>Vibration: for reminders that vibrate</li>
+        <li style={styles.li}>Internet, network state and advertising ID: for ads and update checks</li>
+      </ul>
+      <p style={styles.p}>You can turn off notifications and alarms in your Android settings, but reminders may then be late or not appear.</p>
+
+      <h2 style={styles.h2}>Keeping and deleting your data</h2>
+      <p style={styles.p}>
+        Your tasks stay on your device until you delete them. Deleted tasks go to Trash and stay there until you erase them. To remove everything,
+        clear the app's storage in your Android settings or uninstall the app. A copy may remain in your device backup until you delete it or it
+        expires.
       </p>
-      <p>
-        <strong>Children’s Privacy</strong>
+      <p style={styles.p}>
+        I have no copy of your tasks, so I cannot recover or delete them for you. For data held by Google, use the controls in your Google account.
       </p>
-      <div>
-        <p>
-          These Services do not address anyone under the age of 13. I do not knowingly collect personally identifiable information from children under
-          13 years of age. In the case I discover that a child under 13 has provided me with personal information, I immediately delete this from our
-          servers. If you are a parent or guardian and you are aware that your child has provided us with personal information, please contact me so
-          that I will be able to do the necessary actions.
-        </p>
-      </div>
-      <p>
-        <strong>Changes to This Privacy Policy</strong>
+
+      <h2 style={styles.h2}>Security</h2>
+      <p style={styles.p}>
+        Android keeps the app's database separate from other apps. The app does not add its own password or encryption, so anyone who can unlock your
+        phone can open it. Use a screen lock, and avoid saving passwords or other sensitive details in tasks.
       </p>
-      <p>
-        I may update our Privacy Policy from time to time. Thus, you are advised to review this page periodically for any changes. I will notify you
-        of any changes by posting the new Privacy Policy on this page.
+
+      <h2 style={styles.h2}>Children</h2>
+      <p style={styles.p}>
+        Indexed is not directed at children under 13, and I do not knowingly collect personal information from them. If you believe a child has sent
+        me personal information, contact me and I will delete it.
       </p>
-      <p>This policy is effective as of 2023-02-01</p>
-      <p>
-        <strong>Contact Us</strong>
-      </p>
-      <p>
-        If you have any questions or suggestions about my Privacy Policy, do not hesitate to contact me at
-        <a href="mailto:itsosmx@gmail.com">itsosmx@gmail.com</a>.
+
+      <h2 style={styles.h2}>Changes to this policy</h2>
+      <p style={styles.p}>If this policy changes, I will post the new version on this page and update the date at the top.</p>
+
+      <h2 style={styles.h2}>Contact</h2>
+      <p style={styles.p}>
+        If you have questions about this policy, email{" "}
+        <a style={styles.a} href="mailto:contact@devlizer.com">
+          contact@devlizer.com
+        </a>
+        . If you write to me, I will receive your email address and whatever you include in the message, and I will use them only to reply.
       </p>
     </div>
   );

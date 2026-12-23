@@ -8,7 +8,6 @@ import { faqNode, pageStructuredData, type FaqItem } from "@/lib/structured-data
 import TrackedLink from "@/components/blocks/tracked-link";
 import AnswerPreview from "@/components/services/answer-preview";
 import type { AnswerFlowContent } from "@/components/services/answer-flow";
-import type { ServiceProject } from "@/components/services/project-figure";
 import ServiceCard from "@/components/services/service-card";
 import ServiceSteps from "@/components/services/service-steps";
 import { getServicePath } from "@/lib/services";
@@ -66,12 +65,6 @@ const secondaryButton =
   "inline-flex items-center justify-center gap-2 px-8 py-4 text-base font-semibold rounded-xl border border-muted-foreground/30 text-foreground hover:border-primary/50 hover:text-primary transition-colors duration-300";
 const headingClass = "text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-tight rtl:leading-snug text-balance";
 
-interface CmsProject extends ServiceProject {
-  slug: string;
-  thumbnail?: { url: string } | null;
-  localizations?: { name?: string; excerpt?: string }[];
-}
-
 interface SectionHeadingProps {
   title: string;
   highlight: string;
@@ -106,7 +99,7 @@ export default async function HomePage({
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "HomePage" });
   const serviceT = await getTranslations({ locale, namespace: "ServiceLanding" });
-  const projects = ((await getProjects()) as CmsProject[]).slice(0, 3).map((project) => {
+  const projects = (await getProjects()).slice(0, 3).map((project) => {
     const translation = locale === "ar" ? project.localizations?.[0] : undefined;
     return {
       ...project,

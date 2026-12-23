@@ -28,12 +28,16 @@ export interface BlogPage {
   posts: BlogPost[];
 }
 
+/** Hygraph's ProjectType enum. */
+export type ProjectType = "web" | "mobile" | "game" | "ai";
+
 export interface Project {
   name: string;
   slug: string;
+  type: ProjectType[];
   excerpt?: string;
   demoUrl?: string;
-  thumbnail?: { url: string } | null;
+  thumbnail?: { url: string; width: number; height: number } | null;
   launchedAt?: string;
   localizations?: { name?: string; excerpt?: string }[];
 }
@@ -176,7 +180,8 @@ export async function getBlogPage(slug: string) {
 
 
 
-export async function getProjects(): Promise<Project[]> {
+// Cached per request: pages read it for both their metadata and their content.
+export const getProjects = cache(async (): Promise<Project[]> => {
   try {
     const query = `
 query Projects {
@@ -185,9 +190,12 @@ query Projects {
       node {
         name
         slug
+        type
         thumbnail {
           id
           url
+          width
+          height
         }
         demoUrl
         assets {
@@ -216,6 +224,15 @@ query Projects {
     console.error(error);
     return [];
   }
+});
+
+/** Projects of one type, most recently launched first. */
+export async function getProjectsByType(type: ProjectType): Promise<Project[]> {
+  const projects = await getProjects();
+
+  return projects
+    .filter((project) => project.type.includes(type))
+    .sort((a, b) => (b.launchedAt ?? "").localeCompare(a.launchedAt ?? ""));
 }
 
 export async function getLegalPages(): Promise<{ slug: string; updatedAt: string }[]> {

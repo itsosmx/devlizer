@@ -11,16 +11,12 @@ import { StructuredData } from "@/components/seo/AnalyticsScripts";
 import { Link } from "@/i18n/navigation";
 import { generatePageMetadata } from "@/lib/metadata";
 import { serviceLandings, servicePath } from "@/lib/services";
+import { cn } from "@/lib/utils";
 import { faqNode, pageStructuredData, serviceNode, type FaqItem } from "@/lib/structured-data";
-import { getProjects } from "@/services/data";
+import { getProjectsByType, type Project } from "@/services/data";
 
 interface PageProps {
   params: Promise<{ locale: string; slug: string }>;
-}
-
-interface CmsProject extends ServiceProject {
-  slug: string;
-  localizations?: { name?: string; excerpt?: string }[];
 }
 
 const primaryButton =
@@ -32,15 +28,13 @@ function findService(slug: string) {
   return serviceLandings.find((service) => service.slug === slug);
 }
 
-function pickProject(projects: CmsProject[], slug: string | undefined, locale: string): ServiceProject | undefined {
-  const project = projects.find((item) => item.slug === slug);
-  if (!project) return undefined;
-
+function localizeProject(project: Project, locale: string): ServiceProject {
   const translation = locale === "ar" ? project.localizations?.[0] : undefined;
   return {
     name: translation?.name || project.name,
     excerpt: translation?.excerpt || project.excerpt,
     demoUrl: project.demoUrl,
+    thumbnail: project.thumbnail,
   };
 }
 
@@ -49,14 +43,18 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const service = findService(slug);
   if (!service) notFound();
 
-  const t = await getTranslations({ locale, namespace: "ServiceLanding" });
+  const [t, [heroProject]] = await Promise.all([
+    getTranslations({ locale, namespace: "ServiceLanding" }),
+    getProjectsByType(service.key),
+  ]);
+  const image = heroProject?.thumbnail;
 
   return generatePageMetadata({
     title: t(`${service.key}.meta.title`),
     description: t(`${service.key}.meta.description`),
     keywords: [t(`${service.key}.name`), t(`${service.key}.meta.title`), "Devlizer"],
-    image: service.hero.image.src,
-    imageSize: { width: service.hero.image.width, height: service.hero.image.height },
+    image: image?.url,
+    imageSize: image ? { width: image.width, height: image.height } : undefined,
     url: servicePath(service),
     locale,
   });
@@ -70,15 +68,15 @@ export default async function ServiceLandingPage({ params }: PageProps) {
   const [t, nav, projects] = await Promise.all([
     getTranslations({ locale, namespace: "ServiceLanding" }),
     getTranslations({ locale, namespace: "Navigation" }),
-    getProjects() as Promise<CmsProject[]>,
+    getProjectsByType(service.key),
   ]);
 
   const { key } = service;
   const name = t(`${key}.name`);
   const includes: TitledItem[] = t.raw(`${key}.includes.items`);
   const faq: FaqItem[] = t.raw(`${key}.faq`);
-  const heroProject = pickProject(projects, service.hero.slug, locale);
-  const alsoProject = pickProject(projects, service.also?.slug, locale);
+  // The newest project leads the page and the one before it gets its own section.
+  const [heroProject, alsoProject] = projects.slice(0, 2).map((project) => localizeProject(project, locale));
   const related = serviceLandings.filter((item) => item.key !== key);
 
   const page = { name, description: t(`${key}.meta.description`), path: servicePath(service), locale };
@@ -90,9 +88,7 @@ export default async function ServiceLandingPage({ params }: PageProps) {
 
   return (
     <main className="min-h-screen bg-background text-foreground overflow-x-hidden">
-      <StructuredData
-        data={structuredData}
-      />
+      <StructuredData data={structuredData} />
 
       {/* Hero */}
       <section className="px-4 sm:px-6 lg:px-8 pt-28 sm:pt-36 pb-20 sm:pb-28">
@@ -105,11 +101,13 @@ export default async function ServiceLandingPage({ params }: PageProps) {
                 </Link>
               </li>
               <li aria-hidden>/</li>
-              <li aria-current="page" className="text-foreground">{name}</li>
+              <li aria-current="page" className="text-foreground">
+                {name}
+              </li>
             </ol>
           </nav>
 
-          <div className="grid gap-12 lg:grid-cols-[1fr_1.25fr] lg:gap-16 items-center">
+          <div className={cn("grid gap-12 lg:gap-16 items-center", heroProject ? "lg:grid-cols-[1fr_1.25fr]" : "max-w-3xl")}>
             <div className="space-y-7">
               <h1 className="text-4xl sm:text-5xl xl:text-6xl font-bold tracking-tight leading-[1.1] rtl:leading-[1.3] text-balance">
                 {t(`${key}.hero.title`)} <span className="text-primary">{t(`${key}.hero.highlight`)}</span>
@@ -120,8 +118,7 @@ export default async function ServiceLandingPage({ params }: PageProps) {
                   href="/contact"
                   eventName="cta_click"
                   eventParams={{ cta_name: "book_a_call", cta_location: `service_${key}_hero`, destination: "/contact" }}
-                  className={primaryButton}
-                >
+                  className={primaryButton}>
                   {t("ctaPrimary")}
                   <ArrowRight className="size-4 rtl:rotate-180" />
                 </TrackedLink>
@@ -129,21 +126,20 @@ export default async function ServiceLandingPage({ params }: PageProps) {
                   href="/portfolio"
                   eventName="cta_click"
                   eventParams={{ cta_name: "see_our_work", cta_location: `service_${key}_hero`, destination: "/portfolio" }}
-                  className={secondaryButton}
-                >
+                  className={secondaryButton}>
                   {t("ctaSecondary")}
                 </TrackedLink>
               </div>
             </div>
 
-            <ProjectFigure
-              image={service.hero.image}
-              alt={t(`${key}.hero.alt`)}
-              project={heroProject}
-              visitLabel={t("visit", { name: heroProject?.name ?? "" })}
-              priority
-              className="motion-safe:animate-in motion-safe:slide-in-from-bottom-8 duration-700 ease-out"
-            />
+            {heroProject && (
+              <ProjectFigure
+                project={heroProject}
+                visitLabel={t("visit", { name: heroProject.name })}
+                priority
+                className="motion-safe:animate-in motion-safe:slide-in-from-bottom-8 duration-700 ease-out"
+              />
+            )}
           </div>
         </div>
       </section>
@@ -189,16 +185,11 @@ export default async function ServiceLandingPage({ params }: PageProps) {
       </section>
 
       {/* Second project */}
-      {key !== "ai" && service.also && (
+      {key !== "ai" && alsoProject && (
         <section className="pb-20 sm:pb-28 px-4 sm:px-6 lg:px-8">
           <div className="max-w-4xl mx-auto">
             <h2 className="text-3xl sm:text-4xl font-bold tracking-tight rtl:leading-snug mb-8">{t(`${key}.also.title`)}</h2>
-            <ProjectFigure
-              image={service.also.image}
-              alt={t(`${key}.also.alt`)}
-              project={alsoProject}
-              visitLabel={t("visit", { name: alsoProject?.name ?? "" })}
-            />
+            <ProjectFigure project={alsoProject} visitLabel={t("visit", { name: alsoProject.name })} />
           </div>
         </section>
       )}
@@ -222,8 +213,7 @@ export default async function ServiceLandingPage({ params }: PageProps) {
             href="/contact"
             eventName="cta_click"
             eventParams={{ cta_name: "book_a_call", cta_location: `service_${key}_cta`, destination: "/contact" }}
-            className={primaryButton}
-          >
+            className={primaryButton}>
             {t("ctaPrimary")}
             <ArrowRight className="size-4 rtl:rotate-180" />
           </TrackedLink>
@@ -246,8 +236,7 @@ export default async function ServiceLandingPage({ params }: PageProps) {
                   href={servicePath(item)}
                   eventName="cta_click"
                   eventParams={{ cta_name: "related_service", cta_location: `service_${key}_related`, destination: servicePath(item) }}
-                  className="group block"
-                >
+                  className="group block">
                   <span className="inline-flex items-center gap-2 text-xl font-semibold group-hover:text-primary transition-colors">
                     {t(`${item.key}.name`)}
                     <ArrowRight className="size-4 text-primary rtl:rotate-180" />

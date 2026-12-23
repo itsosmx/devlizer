@@ -711,8 +711,7 @@
       "hero": {
         "title": "Website development",
         "highlight": "built to be found",
-        "description": "We design and build fast websites in Arabic and English. Search engines can read them, and visitors can see what to do next.",
-        "alt": "Menulizer website in Arabic, with a digital restaurant menu open on a phone"
+        "description": "We design and build fast websites in Arabic and English. Search engines can read them, and visitors can see what to do next."
       },
       "includes": {
         "title": "What goes into every website",
@@ -763,8 +762,7 @@
         ]
       },
       "also": {
-        "title": "A web app we built and run",
-        "alt": "Expenselizer analytics dashboard comparing daily income and expenses"
+        "title": "A web app we built and run"
       },
       "faq": [
         {
@@ -800,8 +798,7 @@
       "hero": {
         "title": "Mobile app development",
         "highlight": "for iOS and Android",
-        "description": "We write your app once in React Native and it runs on both. We also publish it to the stores and keep it updated.",
-        "alt": "Sett gym workout tracker showing today's workout and a progress chart on two phones"
+        "description": "We write your app once in React Native and it runs on both. We also publish it to the stores and keep it updated."
       },
       "includes": {
         "title": "What we can build into your app",
@@ -856,8 +853,7 @@
         ]
       },
       "also": {
-        "title": "Another app we built",
-        "alt": "Muslim Bank app on three phones: Quran player, reciter list and daily azkar"
+        "title": "Another app we built"
       },
       "faq": [
         {
@@ -893,8 +889,7 @@
       "hero": {
         "title": "AI integration",
         "highlight": "that knows your business",
-        "description": "We connect AI to your documents, website and tools. It answers from your own information and passes the conversation to your team when it needs a person.",
-        "alt": "RepyAI support agent handling a customer's shoe exchange in a chat window"
+        "description": "We connect AI to your documents, website and tools. It answers from your own information and passes the conversation to your team when it needs a person."
       },
       "includes": {
         "title": "What AI can do for your team",

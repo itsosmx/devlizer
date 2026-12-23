@@ -659,59 +659,59 @@
       "name": "Website Development",
       "meta": {
         "title": "Website Development Company in Egypt",
-        "description": "Devlizer builds fast, search-ready websites in Arabic and English: company sites, landing pages, online stores and web apps, built with Next.js."
+        "description": "Devlizer builds fast websites in Arabic and English that search engines can read: company sites, landing pages, online stores and web apps, built with Next.js."
       },
       "hero": {
         "title": "Website development",
         "highlight": "built to be found",
-        "description": "We design and build fast websites in Arabic and English, structured so search engines can read them and visitors know what to do next.",
+        "description": "We design and build fast websites in Arabic and English. Search engines can read them, and visitors can see what to do next.",
         "alt": "Menulizer website in Arabic, with a digital restaurant menu open on a phone"
       },
       "includes": {
         "title": "What goes into every website",
-        "description": "These are part of the build from the first day.",
+        "description": "Whatever kind of site you choose, you get all five.",
         "items": [
           {
             "title": "Search engine setup",
-            "description": "Clean page structure, titles and descriptions, a sitemap and structured data, so Google understands each page."
+            "description": "Every page gets its own title and description. We add a sitemap and structured data to help Google read the site."
           },
           {
             "title": "Fast loading",
-            "description": "Pages rendered on the server and images sized for each screen, so people on mobile data don't wait."
+            "description": "The server sends finished pages, and each screen gets images in its own size. That helps most on mobile data."
           },
           {
             "title": "Arabic and English",
-            "description": "Proper right-to-left layouts, designed for Arabic instead of flipped at the end."
+            "description": "We design the Arabic version right to left from the start. Menulizer and Expenselizer both run in the two languages."
           },
           {
             "title": "Phone-first design",
-            "description": "We design for the small screen first, then extend the layout to tablets and desktops."
+            "description": "We design the phone screen first and work up to tablets and desktops."
           },
           {
             "title": "Analytics",
-            "description": "See which pages people visit and which buttons they press, so you can improve what matters."
+            "description": "You can see which pages people visit and which buttons they press."
           }
         ]
       },
       "detail": {
         "title": "Which kind of website do you need?",
-        "description": "Most projects fit one of these. If yours doesn't, tell us what it has to do.",
+        "description": "Most projects are one of these four. If yours isn't, tell us what it has to do.",
         "items": [
           {
             "title": "Company website",
-            "description": "Explains what you do, shows your work and gives people a clear way to reach you."
+            "description": "Says what you do, shows your work and tells people how to reach you."
           },
           {
             "title": "Landing page",
-            "description": "One page for one offer or campaign, focused on a single action."
+            "description": "A single page for one offer or campaign, with one thing to click."
           },
           {
             "title": "Online store",
-            "description": "Product pages, cart and checkout, with orders managed from one place."
+            "description": "Product pages, a cart and checkout. You manage the orders in one place."
           },
           {
             "title": "Web app",
-            "description": "Accounts, dashboards and subscriptions for products people log in to and use."
+            "description": "A product people log in to, with accounts and a dashboard. It can charge a subscription too."
           }
         ]
       },
@@ -722,7 +722,7 @@
       "faq": [
         {
           "question": "How long does a website take?",
-          "answer": "Simple websites take 2 to 4 weeks. Complex web applications can take 2 to 6 months. You get a detailed timeline once we've talked through your requirements."
+          "answer": "A simple website takes 2 to 4 weeks. A complex web application can take 2 to 6 months. We'll give you a detailed timeline once we've talked through what you need."
         },
         {
           "question": "Which technologies do you use?",
@@ -730,17 +730,17 @@
         },
         {
           "question": "Can the website be in both Arabic and English?",
-          "answer": "Yes. Each language gets its own pages, layout direction and search engine setup, so people can find you in either one."
+          "answer": "Yes. Each language gets its own pages, layout direction and search engine setup, and people can find you by searching in either one."
         },
         {
           "question": "Do you look after the site once it's live?",
-          "answer": "Yes, we offer maintenance and support packages that cover updates, bug fixes and new features."
+          "answer": "Yes. Our maintenance and support packages cover updates, bug fixes and new features."
         }
       ],
       "cta": {
         "title": "Tell us about",
         "highlight": "your website",
-        "description": "Share what you need and who it's for. We'll come back with how we'd build it and how long it would take."
+        "description": "What do you need, and who is it for? We'll reply with how we'd build it and how long it would take."
       },
       "card": "Company sites, landing pages, stores and web apps in Arabic and English."
     },
@@ -748,63 +748,63 @@
       "name": "Mobile App Development",
       "meta": {
         "title": "Mobile App Development for iOS and Android",
-        "description": "Devlizer builds iOS and Android apps with React Native, from first prototype to store release, with offline support, push notifications and analytics."
+        "description": "Devlizer builds iOS and Android apps with React Native and publishes them to the stores. Offline use, push notifications and analytics can be built in."
       },
       "hero": {
         "title": "Mobile app development",
         "highlight": "for iOS and Android",
-        "description": "One React Native codebase for both platforms. We take your app from the first prototype to the store, then keep it updated.",
+        "description": "We write your app once in React Native and it runs on both. We also publish it to the stores and keep it updated.",
         "alt": "Sett gym workout tracker showing today's workout and a progress chart on two phones"
       },
       "includes": {
         "title": "What we can build into your app",
-        "description": "We choose from these based on what your users need.",
+        "description": "Your app probably won't need all five.",
         "items": [
           {
             "title": "One codebase, two platforms",
-            "description": "React Native covers iOS and Android together, so features don't have to be written twice."
+            "description": "iOS and Android share the same React Native code. We don't write each feature twice."
           },
           {
             "title": "Works offline",
-            "description": "Data stored on the phone keeps the app useful without a signal."
+            "description": "The app keeps its data on the phone. You can log a full gym session in Sett without a signal."
           },
           {
             "title": "Notifications and alarms",
-            "description": "Push messages, reminders and timers that reach people at the right moment."
+            "description": "Muslim Bank sounds an alarm for each of the five prayers. Sett tells you when your rest between sets is over."
           },
           {
             "title": "Home screen widgets",
-            "description": "The one thing people check most, visible without opening the app."
+            "description": "Muslim Bank's widget shows the next prayer and the Hijri date without opening the app."
           },
           {
             "title": "Payments and analytics",
-            "description": "Sell the app or what's inside it, and see how people use it."
+            "description": "Charge for the app or for something inside it, and see which features people use."
           }
         ]
       },
       "detail": {
         "title": "From idea to the app store",
-        "description": "The order matters here: each step settles something the next one depends on.",
+        "description": "You see the app at every step, starting with a prototype on your own phone.",
         "items": [
           {
             "title": "Agree on the first version",
-            "description": "We pick the few features that make the app worth installing and leave the rest for later."
+            "description": "We pick the few features that make the app worth installing. The rest can wait."
           },
           {
             "title": "Design and prototype",
-            "description": "You tap through the main screens on your own phone before we build them."
+            "description": "You tap through the main screens on your phone before we build them."
           },
           {
             "title": "Build with weekly demos",
-            "description": "You see progress every week and can change direction early."
+            "description": "We show you what's new every week. If something is wrong, you can say so early."
           },
           {
             "title": "Test on real devices",
-            "description": "We check speed, bugs and security on different screens and system versions."
+            "description": "We check speed, bugs and security on phones with different screens and system versions."
           },
           {
             "title": "Publish and update",
-            "description": "We prepare the store listing, submit the app and ship updates after launch."
+            "description": "We write the store listing and submit the app, then release updates after launch."
           }
         ]
       },
@@ -815,69 +815,69 @@
       "faq": [
         {
           "question": "Do you build for both iOS and Android?",
-          "answer": "Yes. We use React Native, so one codebase runs on both. You can also launch on one platform first and add the other later."
+          "answer": "Yes, from the same React Native code. You can also launch on one platform first and add the other later."
         },
         {
           "question": "How long does an app take to build?",
-          "answer": "Complex applications can take 2 to 6 months, depending on the features. You get a detailed timeline once we've talked through your requirements."
+          "answer": "A complex app can take 2 to 6 months, depending on the features. We'll give you a detailed timeline once we've talked through what you need."
         },
         {
           "question": "Can the app work without internet?",
-          "answer": "Yes, when the features allow it. Sett, our workout tracker, stores everything on the phone and works fully offline."
+          "answer": "Yes, if its features allow it. Sett, our workout tracker, keeps everything on the phone and works fully offline."
         },
         {
           "question": "What happens after the app is published?",
-          "answer": "We offer maintenance and support packages that cover updates, bug fixes and new features."
+          "answer": "Our maintenance and support packages cover updates, bug fixes and new features."
         }
       ],
       "cta": {
         "title": "Tell us about",
         "highlight": "your app idea",
-        "description": "Share what the app should do and who will use it. We'll help you decide what belongs in the first version."
+        "description": "Tell us what the app should do and who will use it. We'll help you choose what goes in the first version."
       },
-      "card": "iOS and Android apps with React Native, from prototype to store release."
+      "card": "iOS and Android apps built with React Native and published to the stores."
     },
     "ai": {
       "name": "AI Integration",
       "meta": {
         "title": "AI Integration and Chatbots for Business",
-        "description": "Devlizer adds AI to your business: support chatbots, internal assistants and automation that answer from your own documents and data."
+        "description": "Devlizer builds support chatbots, internal assistants and automation for businesses, using your own documents and data."
       },
       "hero": {
         "title": "AI integration",
         "highlight": "that knows your business",
-        "description": "We connect AI to your documents, website and tools, so it answers from your own information and hands over to your team when it should.",
+        "description": "We connect AI to your documents, website and tools. It answers from your own information and passes the conversation to your team when it needs a person.",
         "alt": "RepyAI support agent handling a customer's shoe exchange in a chat window"
       },
       "includes": {
         "title": "What AI can do for your team",
-        "description": "Start with one job that takes too much time today.",
+        "description": "Pick the one job that eats the most time and start there.",
         "items": [
           {
             "title": "Customer support chat",
-            "description": "Answers common questions at any hour and collects contact details from visitors."
+            "description": "Answers common questions at any hour and takes visitors' contact details."
           },
           {
             "title": "Search across your documents",
-            "description": "Your staff ask in plain language and get the answer from your files and policies."
+            "description": "Staff ask a question in their own words and get the answer from your files."
           },
           {
             "title": "Assistants inside your software",
-            "description": "Draft, summarise and look things up without leaving the system you already use."
+            "description": "Your team can draft a reply or summarise a long document in the system they already use."
           },
           {
-            "title": "Automated busywork",
-            "description": "Read incoming messages and forms, sort them and send each one to the right place."
+            "title": "Sorting messages and forms",
+            "description": "AI reads what comes in and sends each item to the right person."
           },
           {
             "title": "Models tuned to your data",
-            "description": "When general models fall short, we fine-tune one on your own examples."
+            "description": "If a general model isn't good enough, we fine-tune one on your own examples."
           }
         ]
       },
       "detail": {
         "title": "How an answer gets made",
-        "description": "The assistant looks things up in your content before it replies. When it can't help, a person takes over.",
+        "description": "The assistant searches your content before it replies. If it can't help, a person takes over.",
         "sources": {
           "title": "Your content",
           "items": [
@@ -888,39 +888,39 @@
         },
         "assistant": {
           "title": "Your assistant",
-          "description": "Finds the relevant parts and writes a reply from them."
+          "description": "Finds the parts that match the question and writes a reply from them."
         },
         "answer": {
           "title": "Answers the customer",
-          "description": "In their language, based on your information."
+          "description": "In their language, using your information."
         },
         "handoff": {
           "title": "Passes it to your team",
-          "description": "With the conversation so far, so nobody has to repeat themselves."
+          "description": "Your team sees the conversation so far. The customer doesn't have to repeat it."
         }
       },
       "faq": [
         {
           "question": "Do I need a lot of data to start?",
-          "answer": "No. Your FAQs, product information and a few key documents are enough for a first support assistant."
+          "answer": "No. Your FAQs, product information and a few main documents are enough for a first support assistant."
         },
         {
           "question": "Can it work with the website or system I already have?",
-          "answer": "Yes. RepyAI, our own support chat, is added with one script tag and works on WordPress, Shopify, React and plain HTML sites. For internal systems we build the connection for you."
+          "answer": "Yes. RepyAI, our own support chat, takes one script tag to add and works on WordPress, Shopify, React and plain HTML sites. For internal systems, we build the connection."
         },
         {
           "question": "What if the AI doesn't know the answer?",
-          "answer": "We design a handoff for that case, so the conversation goes to someone on your team. AI can still make mistakes, so we test it on real questions before launch."
+          "answer": "It passes the conversation to someone on your team. AI also gets things wrong sometimes, and we test it on real questions before launch."
         },
         {
           "question": "Does it understand Arabic?",
-          "answer": "Yes. Current language models handle Arabic and English, and we test with the way your customers actually write."
+          "answer": "Yes. Current language models handle both Arabic and English. We test with messages written the way your customers write."
         }
       ],
       "cta": {
         "title": "Tell us what",
         "highlight": "takes up your team's time",
-        "description": "Describe the task and we'll tell you whether AI is a good fit for it, and where we'd start."
+        "description": "Describe the task. We'll tell you if AI suits it and where we'd start."
       },
       "card": "Support chatbots, document search and automation built on your own data."
     }

@@ -1,4 +1,4 @@
-import { generateMetadata, generateStructuredData } from '@/lib/seo';
+import { generateMetadata, generateStructuredData, getLocalizedUrl } from '@/lib/seo';
 
 export function generatePageMetadata(params: {
   title?: string;
@@ -8,6 +8,8 @@ export function generatePageMetadata(params: {
   url?: string;
   locale?: string;
   noIndex?: boolean;
+  imageSize?: { width: number; height: number };
+  localized?: boolean;
 }) {
   return generateMetadata(params);
 }
@@ -149,6 +151,47 @@ export function generateServiceStructuredData(service: {
       estimatedDuration: service.duration,
     }),
   };
+}
+
+// Service landing page: the service, its breadcrumb trail and its FAQ
+export function generateServicePageStructuredData(page: {
+  name: string;
+  description: string;
+  path: string;
+  locale: string;
+  homeLabel: string;
+  servicesLabel: string;
+  faq: { question: string; answer: string }[];
+}) {
+  const url = getLocalizedUrl(page.path, page.locale);
+  const trail = [
+    { name: page.homeLabel, item: getLocalizedUrl('/', page.locale) },
+    { name: page.servicesLabel, item: getLocalizedUrl('/services', page.locale) },
+    { name: page.name, item: url },
+  ];
+
+  return [
+    {
+      ...generateServiceStructuredData({ name: page.name, description: page.description, url: page.path }),
+      url,
+      serviceType: page.name,
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: trail.map((entry, index) => ({ '@type': 'ListItem', position: index + 1, ...entry })),
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      inLanguage: page.locale,
+      mainEntity: page.faq.map((item) => ({
+        '@type': 'Question',
+        name: item.question,
+        acceptedAnswer: { '@type': 'Answer', text: item.answer },
+      })),
+    },
+  ];
 }
 
 // Article structured data

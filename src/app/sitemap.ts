@@ -1,5 +1,8 @@
 import { MetadataRoute } from 'next';
 import { getBlogPages, getBlogPosts } from '@/services/data';
+import { routing } from '@/i18n/routing';
+import { getLanguageAlternates, getLocalizedUrl } from '@/lib/seo';
+import { serviceLandings, servicePath } from '@/lib/services';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://devlizer.com';
@@ -36,6 +39,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       },
     },
   }));
+
+  // One entry per language, each listing its alternates
+  const serviceEntries: MetadataRoute.Sitemap = serviceLandings.flatMap((service) =>
+    routing.locales.map((locale) => ({
+      url: getLocalizedUrl(servicePath(service), locale),
+      lastModified: currentDate,
+      changeFrequency: 'monthly' as const,
+      priority: 0.9,
+      alternates: { languages: getLanguageAlternates(servicePath(service)) },
+    }))
+  );
 
   return [
     {
@@ -74,6 +88,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         },
       },
     },
+    ...serviceEntries,
     ...blogPagesEntries,
     ...blogPostsEntries,
     // {

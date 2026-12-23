@@ -1,8 +1,20 @@
+import { cache } from "react";
 import { GraphQLClient } from "graphql-request";
 
-const client = new GraphQLClient(
-  `https://eu-west-2.cdn.hygraph.com/content/cmkp86o2s00mp07w900mbhfzu/master`,
-);
+const HYGRAPH_ENDPOINT = `https://eu-west-2.cdn.hygraph.com/content/cmkp86o2s00mp07w900mbhfzu/master`;
+
+const client = new GraphQLClient(HYGRAPH_ENDPOINT);
+
+// Legal pages are linked from app stores, so cache them for an hour to ride out Hygraph outages.
+const legalClient = new GraphQLClient(HYGRAPH_ENDPOINT, {
+  next: { revalidate: 3600 },
+});
+
+export interface LegalPage {
+  title: string;
+  slug: string;
+  content: string;
+}
 
 export async function getBlogPages() {
   try {
@@ -174,3 +186,20 @@ query Projects {
     return [];
   }
 }
+
+// Errors are thrown rather than returned as null, so an outage is not reported as a 404.
+export const getLegalPage = cache(async (slug: string): Promise<LegalPage | null> => {
+  const query = `
+    query LegalPage($slug: String!) {
+      legalPage(where: { slug: $slug }) {
+        title
+        slug
+        content
+      }
+    }
+  `;
+
+  const data = await legalClient.request<{ legalPage: LegalPage | null }>(query, { slug });
+
+  return data.legalPage;
+});

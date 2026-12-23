@@ -1,4 +1,6 @@
 import { Metadata } from 'next';
+import { getPathname } from '@/i18n/navigation';
+import { routing } from '@/i18n/routing';
 
 export interface SEOConfig {
   title?: string;
@@ -15,6 +17,9 @@ export interface SEOConfig {
   category?: string;
   tags?: string[];
   noIndex?: boolean;
+  imageSize?: { width: number; height: number };
+  /** The page has its own metadata per language: emit a self canonical and hreflang links. */
+  localized?: boolean;
 }
 
 const defaultConfig = {
@@ -52,6 +57,18 @@ const defaultConfig = {
   ],
 };
 
+/** Absolute URL of a path in the given language, following the i18n prefix rules. */
+export function getLocalizedUrl(path: string, locale: string) {
+  return `${defaultConfig.siteUrl}${getPathname({ href: path, locale: locale as (typeof routing.locales)[number] })}`;
+}
+
+export function getLanguageAlternates(path: string) {
+  return {
+    ...Object.fromEntries(routing.locales.map((locale) => [locale, getLocalizedUrl(path, locale)])),
+    'x-default': getLocalizedUrl(path, routing.defaultLocale),
+  };
+}
+
 export function generateMetadata(config: SEOConfig = {}): Metadata {
   const {
     title,
@@ -68,6 +85,8 @@ export function generateMetadata(config: SEOConfig = {}): Metadata {
     category,
     tags,
     noIndex = false,
+    imageSize = { width: 1200, height: 630 },
+    localized = false,
   } = config;
 
   const metaTitle = [title, defaultConfig.defaultTitle, siteName].filter(Boolean).join(' | ');
@@ -77,7 +96,7 @@ export function generateMetadata(config: SEOConfig = {}): Metadata {
     : `${defaultConfig.siteUrl}${image}`;
 
   const metaUrl = url
-    ? `${defaultConfig.siteUrl}${url}`
+    ? localized ? getLocalizedUrl(url, locale) : `${defaultConfig.siteUrl}${url}`
     : defaultConfig.siteUrl;
   return {
     title: metaTitle,
@@ -123,8 +142,7 @@ export function generateMetadata(config: SEOConfig = {}): Metadata {
       images: [
         {
           url: metaImage,
-          width: 1200,
-          height: 630,
+          ...imageSize,
           alt: metaTitle,
         },
       ],
@@ -146,10 +164,12 @@ export function generateMetadata(config: SEOConfig = {}): Metadata {
     },
     alternates: {
       canonical: metaUrl,
-      languages: {
-        'en': `${defaultConfig.siteUrl}/en`,
-        'x-default': defaultConfig.siteUrl,
-      },
+      languages: localized && url
+        ? getLanguageAlternates(url)
+        : {
+            'en': `${defaultConfig.siteUrl}/en`,
+            'x-default': defaultConfig.siteUrl,
+          },
     },
     // verification: {
     //   google: process.env.NEXT_PUBLIC_GOOGLE_VERIFICATION,

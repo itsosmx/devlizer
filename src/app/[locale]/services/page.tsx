@@ -1,6 +1,8 @@
 import React from "react";
 import { getTranslations } from "next-intl/server";
 import TrackedLink from "@/components/blocks/tracked-link";
+import ServiceCard from "@/components/services/service-card";
+import { getServicePath } from "@/lib/services";
 import {
   Globe,
   Wrench,
@@ -23,12 +25,12 @@ export default async function ServicesPage({
   const t = await getTranslations({ locale, namespace: "ServicesPage" });
 
   const services = [
-    { key: "website", icon: Globe },
+    { key: "website", icon: Globe, href: getServicePath("web") },
     { key: "custom", icon: Wrench },
-    { key: "mobile", icon: Smartphone },
+    { key: "mobile", icon: Smartphone, href: getServicePath("mobile") },
     { key: "saas", icon: Cloud },
     { key: "automation", icon: Workflow },
-    { key: "ai", icon: Bot },
+    { key: "ai", icon: Bot, href: getServicePath("ai") },
   ];
 
   const processSteps = ["0", "1", "2", "3", "4", "5"];
@@ -136,19 +138,15 @@ export default async function ServicesPage({
           </AnimatedSection>
 
           <StaggerContainer staggerDelay={0.1} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {services.map(({ key, icon: Icon }) => (
+            {services.map(({ key, icon, href }) => (
               <StaggerItem key={key}>
-                <div className="group h-full p-6 sm:p-8 rounded-2xl bg-card border border-border/50 hover:border-primary/30 transition-all duration-500 hover:-translate-y-1 hover:glow-xs">
-                  <div className="size-12 rounded-xl bg-primary/10 flex items-center justify-center mb-5 group-hover:bg-primary/15 transition-colors duration-300">
-                    <Icon className="size-6 text-primary" strokeWidth={1.5} />
-                  </div>
-                  <h3 className="text-lg font-semibold text-foreground mb-2">
-                    {t(`services.items.${key}.title`)}
-                  </h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed">
-                    {t(`services.items.${key}.description`)}
-                  </p>
-                </div>
+                <ServiceCard
+                  icon={icon}
+                  title={t(`services.items.${key}.title`)}
+                  description={t(`services.items.${key}.description`)}
+                  href={href}
+                  location="services_list"
+                />
               </StaggerItem>
             ))}
           </StaggerContainer>

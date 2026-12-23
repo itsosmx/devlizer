@@ -1,15 +1,17 @@
 "use client";
 
 import React from "react";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { motion } from "framer-motion";
 import { useTranslations } from "next-intl";
 import { Github, Linkedin, Twitter, Mail, MapPin } from "lucide-react";
 import { analytics } from "@/lib/analytics";
+import { serviceLandings, servicePath } from "@/lib/services";
 
 export default function Footer() {
   const t = useTranslations("Footer");
   const navT = useTranslations("Navigation");
+  const serviceT = useTranslations("ServiceLanding");
 
   const navLinks = [
     { label: navT("services"), href: "/services" },
@@ -30,7 +32,7 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-8">
           {/* Brand Column */}
-          <div className="md:col-span-5 space-y-4">
+          <div className="md:col-span-4 space-y-4">
             <Link
               href="/"
               onClick={() => analytics.navClick("logo_home", "footer")}
@@ -58,8 +60,27 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Navigation Column */}
-          <div className="md:col-span-3 md:col-start-7">
+          {/* Services and Navigation Columns */}
+          <div className="md:col-span-3">
+            <h4 className="text-sm font-semibold text-foreground uppercase tracking-wider mb-4">
+              {t("services")}
+            </h4>
+            <ul className="space-y-3">
+              {serviceLandings.map((service) => (
+                <li key={service.key}>
+                  <Link
+                    href={servicePath(service)}
+                    onClick={() => analytics.navClick(serviceT(`${service.key}.name`), "footer_services")}
+                    className="text-sm text-muted-foreground hover:text-primary transition-colors duration-300"
+                  >
+                    {serviceT(`${service.key}.name`)}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="md:col-span-2">
             <h4 className="text-sm font-semibold text-foreground uppercase tracking-wider mb-4">
               {t("quickLinks")}
             </h4>

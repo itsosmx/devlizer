@@ -45,7 +45,6 @@ Devlizer is a software company that specializes in developing SaaS products, web
 - Build UI components mobile-first
 
 
-
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know

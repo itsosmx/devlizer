@@ -48,7 +48,7 @@ export default function page() {
         Stripe, Paddle, or another authorized provider.
       </p>
       <p>You are responsible for all applicable taxes and payment fees. Subscriptions may renew automatically unless canceled.</p>
-      <h2>5. Acceptable Use</h2> <p>Shun You agree not to use Devlizer to:</p>
+      <h2>5. Acceptable Use</h2> <p>You agree not to use Devlizer to:</p>
       <ul>
         <li>Violate any applicable laws or regulations</li>
         <li>Infringe on the rights of others</li>

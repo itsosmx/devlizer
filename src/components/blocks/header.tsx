@@ -15,6 +15,7 @@ export default function Header() {
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
+    onScroll();
     window.addEventListener("scroll", onScroll);
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
@@ -37,17 +38,17 @@ export default function Header() {
         scrolled ? "bg-background/90 backdrop-blur-xl border-b border-border/50 shadow-lg" : "bg-transparent",
       )}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 sm:h-20">
+        <div className="flex items-center justify-between md:grid md:grid-cols-[1fr_auto_1fr] h-16 sm:h-20">
           {/* Logo */}
           <Link
             href="/"
             onClick={() => analytics.navClick("logo_home", "header")}
-            className="text-xl sm:text-2xl font-bold tracking-tight text-foreground hover:text-primary transition-colors duration-300">
+            className="justify-self-start text-xl sm:text-2xl font-bold tracking-tight text-foreground hover:text-primary transition-colors duration-300">
             Devlizer
           </Link>
 
           {/* Desktop Nav */}
-          <nav className="hidden md:flex items-center gap-8">
+          <nav className="hidden md:flex items-center gap-6 lg:gap-8">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
@@ -60,11 +61,11 @@ export default function Header() {
           </nav>
 
           {/* Desktop CTA */}
-          <div className="hidden md:block">
+          <div className="hidden md:block justify-self-end">
             <Link
               href="/contact"
               onClick={() => analytics.ctaClick("header_cta", "header", "/contact")}
-              className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold rounded-xl bg-primary text-primary-foreground hover:shadow-[0_0_20px_rgba(217,255,3,0.4)] hover:scale-105 transition-all duration-300">
+              className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold rounded-xl bg-primary text-primary-foreground hover:bg-primary/85 transition-colors duration-300">
               {t("cta")}
             </Link>
           </div>
@@ -73,7 +74,8 @@ export default function Header() {
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
             className="md:hidden p-2 text-foreground hover:text-primary transition-colors"
-            aria-label="Toggle menu">
+            aria-label="Toggle menu"
+            aria-expanded={mobileOpen}>
             {mobileOpen ? <X className="size-6" /> : <Menu className="size-6" />}
           </button>
         </div>
@@ -107,7 +109,7 @@ export default function Header() {
                   setMobileOpen(false);
                   analytics.ctaClick("header_cta", "header_mobile", "/contact");
                 }}
-                className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold rounded-xl bg-primary text-primary-foreground hover:shadow-[0_0_20px_rgba(217,255,3,0.4)] transition-all duration-300 mt-2">
+                className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold rounded-xl bg-primary text-primary-foreground hover:bg-primary/85 transition-colors duration-300 mt-2">
                 {t("cta")}
               </Link>
             </div>

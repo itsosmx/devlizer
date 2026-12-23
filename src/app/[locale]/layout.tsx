@@ -11,7 +11,7 @@ import { GoogleAnalytics } from "@next/third-parties/google";
 import { generatePageMetadata } from "@/lib/metadata";
 import Header from "@/components/blocks/header";
 import Footer from "@/components/blocks/footer";
-import { generateStructuredData } from "@/lib/seo";
+import { siteStructuredData } from "@/lib/structured-data";
 import { DirectionProvider } from "@/components/ui/direction";
 import FloatingContacts from "@/components/blocks/floating-contacts";
 
@@ -56,13 +56,11 @@ export default async function RootLayout({
     notFound();
   }
 
-  const structureData = generateStructuredData();
-
   return (
     <html lang={locale} dir={locale === "ar" ? "rtl" : "ltr"}>
       <body className={`${geistSans.variable} ${geistMono.variable} ${inter.variable} ${cairo.variable} antialiased scroll-smooth dark`}>
         <DirectionProvider dir={locale === "ar" ? "rtl" : "ltr"}>
-          <StructuredData data={structureData} />
+          <StructuredData data={siteStructuredData()} />
           <NextIntlClientProvider locale={locale}>
             <Header />
             {children}

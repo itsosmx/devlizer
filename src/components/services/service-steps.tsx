@@ -1,3 +1,5 @@
+import { cn } from "@/lib/utils";
+
 export interface TitledItem {
   title: string;
   description: string;
@@ -6,7 +8,7 @@ export interface TitledItem {
 /** Ordered path, for services where each step depends on the one before it. */
 export default function ServiceSteps({ items }: { items: TitledItem[] }) {
   return (
-    <ol className="grid gap-8 lg:grid-cols-5 lg:gap-6">
+    <ol className={cn("grid gap-8 lg:gap-6", items.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-5")}>
       {items.map((item, index) => (
         <li key={item.title} className="relative ps-14 lg:ps-0 lg:pt-16">
           {index < items.length - 1 && (

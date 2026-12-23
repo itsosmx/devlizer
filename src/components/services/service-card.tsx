@@ -1,6 +1,7 @@
 import type { LucideIcon } from "lucide-react";
 import { ArrowRight } from "lucide-react";
 import TrackedLink from "@/components/blocks/tracked-link";
+import { cn } from "@/lib/utils";
 
 interface ServiceCardProps {
   icon: LucideIcon;
@@ -13,8 +14,13 @@ interface ServiceCardProps {
 
 export default function ServiceCard({ icon: Icon, title, description, href, location }: ServiceCardProps) {
   return (
-    <div className="group relative h-full p-6 sm:p-8 rounded-2xl bg-card border border-border/50 hover:border-primary/30 transition-all duration-500 hover:-translate-y-1 hover:glow-xs">
-      <div className="size-12 rounded-xl bg-primary/10 flex items-center justify-center mb-5 group-hover:bg-primary/15 transition-colors duration-300">
+    <div
+      className={cn(
+        "group relative h-full p-6 sm:p-8 rounded-2xl bg-card border border-border",
+        href && "hover:border-primary/30 hover:-translate-y-1 transition-[border-color,translate] duration-300",
+      )}
+    >
+      <div className="size-12 rounded-xl bg-primary/10 flex items-center justify-center mb-5">
         <Icon className="size-6 text-primary" strokeWidth={1.5} />
       </div>
       <h3 className="text-lg font-semibold text-foreground mb-2">

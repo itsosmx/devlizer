@@ -1,27 +1,12 @@
-export default function robots() {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://devlizer.com';
-  
+import type { MetadataRoute } from "next";
+import { site } from "@/lib/site";
+
+// AI crawlers (GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended, ...) are welcome,
+// so they share the general rule. A group of their own would replace it, not add to it.
+// /_next/ stays open because crawlers need its scripts, styles and images to render pages.
+export default function robots(): MetadataRoute.Robots {
   return {
-    rules: [
-      {
-        userAgent: '*',
-        allow: '/',
-        disallow: [
-          '/api/',
-          '/admin/',
-          '/_next/',
-          '/.next/',
-          '/private/',
-          '/dashboard/',
-          '/auth/',
-        ],
-      },
-      {
-        userAgent: ['GPTBot', 'Google-Extended', 'CCBot', 'anthropic-ai', 'Claude-Web'],
-        disallow: '/',
-      },
-    ],
-    sitemap: `${baseUrl}/sitemap.xml`,
-    host: baseUrl,
+    rules: { userAgent: "*", allow: "/", disallow: ["/api/", "/admin/"] },
+    sitemap: `${site.url}/sitemap.xml`,
   };
 }

@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
-import { ArrowRight, Plus } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import FaqList from "@/components/blocks/faq-list";
 import TrackedLink from "@/components/blocks/tracked-link";
 import AnswerFlow, { type AnswerFlowContent } from "@/components/services/answer-flow";
 import ProjectFigure, { type ServiceProject } from "@/components/services/project-figure";
 import ServiceSteps, { type TitledItem } from "@/components/services/service-steps";
 import { StructuredData } from "@/components/seo/AnalyticsScripts";
 import { Link } from "@/i18n/navigation";
-import { generatePageMetadata, generateServicePageStructuredData } from "@/lib/metadata";
+import { generatePageMetadata } from "@/lib/metadata";
 import { serviceLandings, servicePath } from "@/lib/services";
+import { faqNode, pageStructuredData, serviceNode, type FaqItem } from "@/lib/structured-data";
 import { getProjects } from "@/services/data";
 
 interface PageProps {
@@ -19,11 +21,6 @@ interface PageProps {
 interface CmsProject extends ServiceProject {
   slug: string;
   localizations?: { name?: string; excerpt?: string }[];
-}
-
-interface FaqItem {
-  question: string;
-  answer: string;
 }
 
 const primaryButton =
@@ -62,7 +59,6 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     imageSize: { width: service.hero.image.width, height: service.hero.image.height },
     url: servicePath(service),
     locale,
-    localized: true,
   });
 }
 
@@ -85,18 +81,17 @@ export default async function ServiceLandingPage({ params }: PageProps) {
   const alsoProject = pickProject(projects, service.also?.slug, locale);
   const related = serviceLandings.filter((item) => item.key !== key);
 
+  const page = { name, description: t(`${key}.meta.description`), path: servicePath(service), locale };
+  const structuredData = await pageStructuredData(
+    { ...page, parents: [{ name: nav("services"), path: "/services" }] },
+    serviceNode(page),
+    faqNode(faq, locale),
+  );
+
   return (
     <main className="min-h-screen bg-background text-foreground overflow-x-hidden">
       <StructuredData
-        data={generateServicePageStructuredData({
-          name,
-          description: t(`${key}.meta.description`),
-          path: servicePath(service),
-          locale,
-          homeLabel: nav("home"),
-          servicesLabel: nav("services"),
-          faq,
-        })}
+        data={structuredData}
       />
 
       {/* Hero */}
@@ -208,21 +203,11 @@ export default async function ServiceLandingPage({ params }: PageProps) {
         </section>
       )}
 
-      {/* FAQ. Native details keeps the answers in the HTML for crawlers. */}
+      {/* FAQ */}
       <section className="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-surface">
         <div className="max-w-3xl mx-auto">
           <h2 className="text-3xl sm:text-4xl font-bold tracking-tight rtl:leading-snug mb-8">{t("faqTitle")}</h2>
-          <div className="divide-y divide-foreground/10">
-            {faq.map((item) => (
-              <details key={item.question} className="group py-5">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-md text-lg font-semibold hover:text-primary transition-colors [&::-webkit-details-marker]:hidden">
-                  {item.question}
-                  <Plus className="size-5 shrink-0 text-primary transition-transform duration-300 group-open:rotate-45" />
-                </summary>
-                <p className="mt-3 text-muted-foreground leading-relaxed">{item.answer}</p>
-              </details>
-            ))}
-          </div>
+          <FaqList items={faq} />
         </div>
       </section>
 

@@ -1,5 +1,11 @@
-import React from "react";
+import { generatePageMetadata } from "@/lib/metadata";
 
+export const metadata = generatePageMetadata({
+  title: "Privacy Policy",
+  description: "How Devlizer collects, uses and protects your information across its development services and SaaS products.",
+  url: "/privacy",
+  englishOnly: true,
+});
 
 export default function page() {
   return (

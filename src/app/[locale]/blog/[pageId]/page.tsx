@@ -11,6 +11,7 @@ export async function generateMetadata({ params }: { params: Promise<{ pageId: s
   if (!pageData || Array.isArray(pageData)) {
     return generatePageMetadata({
       title: "Page Not Found",
+      noIndex: true,
     });
   }
 
@@ -18,6 +19,7 @@ export async function generateMetadata({ params }: { params: Promise<{ pageId: s
     title: pageData.title,
     description: `Explore our latest articles and insights about ${pageData.title}.`,
     url: `/blog/${pageData.slug}`,
+    englishOnly: true,
   });
 }
 

@@ -130,23 +130,23 @@
 .dark {
   --background: #0A0A0A;
   --foreground: #F5F5F5;
-  --card: #101010;
+  --card: #141414;
   --card-foreground: #F5F5F5;
-  --popover: #101010;
+  --popover: #141414;
   --popover-foreground: #F5F5F5;
   --primary: #D9FF03;
   --primary-foreground: #0A0A0A;
-  --secondary: #151515;
+  --secondary: #1A1A1A;
   --secondary-foreground: #F5F5F5;
-  --muted: #151515;
+  --muted: #1A1A1A;
   --muted-foreground: #A0A0A0;
   --accent: #D9FF03;
   --accent-foreground: #0A0A0A;
   --destructive: oklch(0.61 0.21 22.21);
-  --border: #1A1A1A;
-  --input: #1A1A1A;
+  --border: #262626;
+  --input: #262626;
   --ring: #D9FF03;
-  --surface: #080808;
+  --surface: #0F0F0F;
   --chart-1: oklch(0.94 0.26 122);
   --chart-2: oklch(0.82 0.20 130);
   --chart-3: oklch(0.75 0.18 115);
@@ -216,6 +216,11 @@
     scrollbar-width: thin;
     scrollbar-arrow-color: var(--color-primary);
   }
+}
+
+/* Arabic letters are joined, so any letter-spacing breaks or crowds the words. */
+[dir="rtl"] :is(.tracking-tight, .tracking-wide, .tracking-wider, .tracking-widest) {
+  letter-spacing: 0;
 }
 
 @layer utilities {

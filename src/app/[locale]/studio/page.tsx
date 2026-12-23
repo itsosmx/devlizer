@@ -4,7 +4,9 @@ import { ArrowRight, ExternalLink, Gamepad2, Monitor } from "lucide-react";
 import TrackedLink from "@/components/blocks/tracked-link";
 import { AnimatedSection, StaggerContainer, StaggerItem } from "@/components/blocks/animated-section";
 import { generatePageMetadata } from "@/lib/metadata";
+import { StructuredData } from "@/components/seo/AnalyticsScripts";
 import { hayloop } from "@/lib/games";
+import { gameNode, pageStructuredData } from "@/lib/structured-data";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -24,6 +26,11 @@ export default async function StudioPage({ params }: { params: Promise<{ locale:
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "StudioPage" });
   const game = hayloop;
+  const nav = await getTranslations({ locale, namespace: "Navigation" });
+  const data = await pageStructuredData(
+    { name: nav("studio"), description: t("meta.description"), path: "/studio", locale },
+    gameNode(game, t("hero.description")),
+  );
 
   const steamCta = (location: string) => ({
     cta_name: "wishlist_steam",
@@ -33,6 +40,7 @@ export default async function StudioPage({ params }: { params: Promise<{ locale:
 
   return (
     <main className="min-h-screen bg-background text-foreground overflow-x-hidden">
+      <StructuredData data={data} />
       {/* Hero */}
       <section className="relative min-h-[90svh] flex items-end px-4 sm:px-6 lg:px-8 pt-28 pb-16 sm:pb-24">
         <div className="absolute inset-0 pointer-events-none">

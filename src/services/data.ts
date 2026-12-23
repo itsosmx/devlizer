@@ -10,13 +10,41 @@ const legalClient = new GraphQLClient(HYGRAPH_ENDPOINT, {
   next: { revalidate: 3600 },
 });
 
+export interface BlogPost {
+  id: string;
+  title: string;
+  slug: string;
+  excerpt?: string;
+  thumbnail?: { url: string } | null;
+  content: string;
+  publishedAt: string;
+  updatedAt?: string;
+  page?: { title: string; slug: string } | null;
+}
+
+export interface BlogPage {
+  title: string;
+  slug: string;
+  posts: BlogPost[];
+}
+
+export interface Project {
+  name: string;
+  slug: string;
+  excerpt?: string;
+  demoUrl?: string;
+  thumbnail?: { url: string } | null;
+  launchedAt?: string;
+  localizations?: { name?: string; excerpt?: string }[];
+}
+
 export interface LegalPage {
   title: string;
   slug: string;
   content: string;
 }
 
-export async function getBlogPages() {
+export async function getBlogPages(): Promise<BlogPage[]> {
   try {
     const query = `
     query Pages {
@@ -40,7 +68,7 @@ export async function getBlogPages() {
     }
     `;
 
-    const data = await client.request(query);
+    const data = await client.request<any>(query);
 
     return data.pagesConnection.edges.map((edge: any) => edge.node);
   } catch (error) {
@@ -49,40 +77,11 @@ export async function getBlogPages() {
   }
 }
 
-export async function getBlogPost(slug: string) {
+export async function getBlogPost(slug: string): Promise<BlogPost | null> {
   try {
     const query = `
       query Posts {
         post(where: {slug: "${slug}"}) {
-          id
-          title
-          excerpt
-          thumbnail {
-            url
-          }
-          content
-          publishedAt
-          page {
-            title
-            slug
-          }
-        }
-      }
-    `;
-
-    const data = await client.request(query);
-
-    return data.post;
-  } catch (error) {
-    console.error(error);
-    return null;
-  }
-}
-export async function getBlogPosts() {
-  try {
-    const query = `
-      query Posts {
-        posts {
           id
           title
           slug
@@ -92,6 +91,7 @@ export async function getBlogPosts() {
           }
           content
           publishedAt
+          updatedAt
           page {
             title
             slug
@@ -100,7 +100,38 @@ export async function getBlogPosts() {
       }
     `;
 
-    const data = await client.request(query);
+    const data = await client.request<any>(query);
+
+    return data.post;
+  } catch (error) {
+    console.error(error);
+    return null;
+  }
+}
+export async function getBlogPosts(): Promise<BlogPost[]> {
+  try {
+    const query = `
+      query Posts {
+        posts(first: 100, orderBy: publishedAt_DESC) {
+          id
+          title
+          slug
+          excerpt
+          thumbnail {
+            url
+          }
+          content
+          publishedAt
+          updatedAt
+          page {
+            title
+            slug
+          }
+        }
+      }
+    `;
+
+    const data = await client.request<any>(query);
 
     return data.posts;
   } catch (error) {
@@ -134,7 +165,7 @@ export async function getBlogPage(slug: string) {
       }
     `;
 
-    const data = await client.request(query);
+    const data = await client.request<any>(query);
 
     return data.page;
   } catch (error) {
@@ -145,7 +176,7 @@ export async function getBlogPage(slug: string) {
 
 
 
-export async function getProjects() {
+export async function getProjects(): Promise<Project[]> {
   try {
     const query = `
 query Projects {
@@ -178,9 +209,20 @@ query Projects {
 }
     `;
 
-    const data = await client.request(query);
+    const data = await client.request<any>(query);
 
     return data.projectsConnection.edges.map((edge: any) => edge.node);
+  } catch (error) {
+    console.error(error);
+    return [];
+  }
+}
+
+export async function getLegalPages(): Promise<{ slug: string; updatedAt: string }[]> {
+  try {
+    const data = await client.request<any>(`query { legalPages(first: 100) { slug updatedAt } }`);
+
+    return data.legalPages;
   } catch (error) {
     console.error(error);
     return [];

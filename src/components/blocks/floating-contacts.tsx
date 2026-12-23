@@ -6,12 +6,12 @@ import { analytics } from "@/lib/analytics";
 
 export default function FloatingContacts() {
   return (
-    <div className="fixed bottom-4 right-4 z-50 flex flex-col gap-3">
+    <div className="fixed bottom-4 end-4 z-50 flex gap-3 sm:flex-col">
       <a
         href="https://wa.me/+201505736786"
         target="_blank"
         rel="noopener noreferrer"
-        className="size-14 rounded-full bg-[#25D366] text-white flex items-center justify-center shadow-lg hover:scale-110 transition-transform"
+        className="size-12 sm:size-14 rounded-full bg-[#25D366] text-white flex items-center justify-center shadow-lg hover:scale-110 transition-transform"
         aria-label="WhatsApp"
         onClick={() => analytics.whatsappClick()}>
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="size-7">
@@ -20,7 +20,7 @@ export default function FloatingContacts() {
       </a>
       <a
         href="tel:+201505736786"
-        className="size-14 rounded-full bg-primary text-primary-foreground flex items-center justify-center shadow-lg hover:scale-110 transition-transform"
+        className="size-12 sm:size-14 rounded-full bg-primary text-primary-foreground flex items-center justify-center shadow-lg hover:scale-110 transition-transform"
         aria-label="Call"
         onClick={() => analytics.phoneClick()}>
         <PhoneIcon className="size-6" />

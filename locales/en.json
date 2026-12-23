@@ -9,6 +9,10 @@
     "readMore": "Read More"
   },
   "AboutPage": {
+    "meta": {
+      "title": "About Us",
+      "description": "Devlizer is a software company in Beni Suef, Egypt. It builds websites, mobile apps and business software for clients, and runs its own software products."
+    },
     "hero": {
       "cta": "Our Story",
       "badge": "About Devlizer",
@@ -98,6 +102,10 @@
     }
   },
   "PortfolioPage": {
+    "meta": {
+      "title": "Portfolio",
+      "description": "Products Devlizer designed, built and shipped, including Menulizer for restaurants, Expenselizer for expense tracking, RepyAI support chat, and the Sett and Muslim Bank apps."
+    },
     "hero": {
       "badge": "Our Work",
       "title": "Our Latest",
@@ -226,6 +234,10 @@
     }
   },
   "ServicesPage": {
+    "meta": {
+      "title": "Software Development Services",
+      "description": "Devlizer's services: website development, mobile apps, SaaS products, custom software, business automation and AI integration, from planning to support after launch."
+    },
     "badge": "Our Services",
     "hero": {
       "title": "End-to-End Development",
@@ -296,6 +308,10 @@
     }
   },
   "ContactPage": {
+    "meta": {
+      "title": "Contact Us",
+      "description": "Contact Devlizer about a website, mobile app, SaaS product or AI project. Email hi@devlizer.com or send the form, and we'll reply within 24 hours."
+    },
     "badge": "Get In Touch",
     "hero": {
       "title": "Let's Build Something",
@@ -424,6 +440,37 @@
     }
   },
   "HomePage": {
+    "meta": {
+      "title": "SaaS, Web & Mobile App Development Company in Egypt",
+      "description": "Devlizer is a software company in Beni Suef, Egypt. We build websites, mobile apps, SaaS products, automation and AI integrations in Arabic and English."
+    },
+    "faq": {
+      "title": "Common",
+      "titleHighlight": "Questions",
+      "description": "What Devlizer does, how long projects take and how to start one.",
+      "items": [
+        {
+          "question": "What is Devlizer?",
+          "answer": "Devlizer is a software company based in Beni Suef, Egypt. It builds websites, mobile apps, SaaS products, business automation and AI integrations for startups, SMEs and enterprises. It also makes its own products, including Menulizer, Expenselizer, RepyAI, Sett and Muslim Bank."
+        },
+        {
+          "question": "How long does a project take?",
+          "answer": "A simple website takes 2 to 4 weeks. A complex web or mobile app can take 2 to 6 months. You get a detailed timeline once we've talked through what you need."
+        },
+        {
+          "question": "Which technologies does Devlizer use?",
+          "answer": "Mostly Next.js, React, TypeScript and Tailwind CSS for websites and web apps, and React Native for iOS and Android. Data is stored in MongoDB or PostgreSQL."
+        },
+        {
+          "question": "Does Devlizer work with clients outside Egypt?",
+          "answer": "Yes. We work remotely with clients worldwide, in Arabic and English."
+        },
+        {
+          "question": "How do I start a project with Devlizer?",
+          "answer": "Send the contact form or email hi@devlizer.com with what you want to build and who it's for. We reply within 24 hours, and the first consultation is free."
+        }
+      ]
+    },
     "hero": {
       "title": "We Build SaaS, Web & Mobile Products",
       "titleHighlight": "That Scale Businesses",

@@ -16,7 +16,12 @@ export async function generateMetadata({ params }: LegalPageProps): Promise<Meta
     notFound();
   }
 
-  return generatePageMetadata({ title: legalPage.title, url: `/legal/${legalPage.slug}` });
+  return generatePageMetadata({
+    title: legalPage.title,
+    description: `${legalPage.title}. Published by Devlizer.`,
+    url: `/legal/${legalPage.slug}`,
+    englishOnly: true,
+  });
 }
 
 export default async function LegalPage({ params }: LegalPageProps) {

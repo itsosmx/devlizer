@@ -1,8 +1,11 @@
-import React from "react";
+import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import TrackedLink from "@/components/blocks/tracked-link";
 import ServiceCard from "@/components/services/service-card";
+import { StructuredData } from "@/components/seo/AnalyticsScripts";
+import { generateTranslatedMetadata } from "@/lib/metadata";
 import { getServicePath } from "@/lib/services";
+import { itemListNode, pageStructuredData, serviceNode } from "@/lib/structured-data";
 import {
   Globe,
   Wrench,
@@ -15,6 +18,11 @@ import {
 } from "lucide-react";
 import { AnimatedSection, StaggerContainer, StaggerItem } from "@/components/blocks/animated-section";
 
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  return generateTranslatedMetadata("ServicesPage", "/services", locale);
+}
 
 export default async function ServicesPage({
   params,
@@ -35,8 +43,24 @@ export default async function ServicesPage({
 
   const processSteps = ["0", "1", "2", "3", "4", "5"];
 
+  const nav = await getTranslations({ locale, namespace: "Navigation" });
+  const data = await pageStructuredData(
+    { type: "CollectionPage", name: nav("services"), description: t("meta.description"), path: "/services", locale },
+    itemListNode(
+      services.map((service) =>
+        serviceNode({
+          name: t(`services.items.${service.key}.title`),
+          description: t(`services.items.${service.key}.description`),
+          path: service.href,
+          locale,
+        }),
+      ),
+    ),
+  );
+
   return (
     <main className="min-h-screen bg-background text-foreground overflow-x-hidden">
+      <StructuredData data={data} />
       {/* Hero */}
       <section className="relative h-screen flex items-center justify-center px-4 sm:px-6 lg:px-8 pt-20">
         <div className="absolute inset-0 overflow-hidden pointer-events-none">

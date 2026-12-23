@@ -1,5 +1,11 @@
-import React from "react";
+import { generatePageMetadata } from "@/lib/metadata";
 
+export const metadata = generatePageMetadata({
+  title: "Terms of Service",
+  description: "The terms that apply when you use Devlizer's website, development services and SaaS products.",
+  url: "/terms",
+  englishOnly: true,
+});
 
 export default function page() {
   return (

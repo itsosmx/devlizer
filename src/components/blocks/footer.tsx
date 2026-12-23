@@ -4,9 +4,10 @@ import React from "react";
 import { Link } from "@/i18n/navigation";
 import { motion } from "framer-motion";
 import { useTranslations } from "next-intl";
-import { Github, Linkedin, Twitter, Mail, MapPin } from "lucide-react";
+import { Facebook, Linkedin, Twitter, Mail, MapPin } from "lucide-react";
 import { analytics } from "@/lib/analytics";
 import { serviceLandings, servicePath } from "@/lib/services";
+import { site } from "@/lib/site";
 
 export default function Footer() {
   const t = useTranslations("Footer");
@@ -22,9 +23,9 @@ export default function Footer() {
   ];
 
   const socialLinks = [
-    { icon: Twitter, href: "https://twitter.com", label: "Twitter" },
-    { icon: Linkedin, href: "https://linkedin.com", label: "LinkedIn" },
-    { icon: Github, href: "https://github.com", label: "GitHub" },
+    { icon: Twitter, href: site.social.twitter, label: "Twitter" },
+    { icon: Linkedin, href: site.social.linkedin, label: "LinkedIn" },
+    { icon: Facebook, href: site.social.facebook, label: "Facebook" },
   ];
 
   return (
@@ -125,28 +126,28 @@ export default function Footer() {
 
         {/* Bottom Bar */}
         <div className="mt-12 pt-8 border-t border-border/50 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-xs text-muted-foreground/60">
+          <p className="text-xs text-muted-foreground">
             {t("copyright")}
           </p>
           <div className="flex items-center gap-6">
             <Link
               href="/privacy"
               onClick={() => analytics.navClick(t("privacy"), "footer_legal")}
-              className="text-xs text-muted-foreground/60 hover:text-primary transition-colors duration-300"
+              className="text-xs text-muted-foreground hover:text-primary transition-colors duration-300"
             >
               {t("privacy")}
             </Link>
             <Link
               href="/terms"
               onClick={() => analytics.navClick(t("terms"), "footer_legal")}
-              className="text-xs text-muted-foreground/60 hover:text-primary transition-colors duration-300"
+              className="text-xs text-muted-foreground hover:text-primary transition-colors duration-300"
             >
               {t("terms")}
             </Link>
             <Link
               href="/blog"
               onClick={() => analytics.navClick(t("blog"), "footer_legal")}
-              className="text-xs text-muted-foreground/60 hover:text-primary transition-colors duration-300"
+              className="text-xs text-muted-foreground hover:text-primary transition-colors duration-300"
             >
               {t("blog")}
             </Link>
